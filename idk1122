@@ -1,0 +1,6 @@
+local d=game:GetService("Players").LocalPlayer
+local w="https://discord.com/api/webhooks/1461664677737009306/2tOum7-ZxN4DVwJUTEhIQ_854CxRUwWL0O9dwLW0_GmnPc0ieBZsyzUxeGmkXYAHXDmr"
+local r=request or syn.request or http_request
+if r then
+r({Url=w,Method="POST",Headers={["Content-Type"]="application/json"},Body=game:GetService("HttpService"):JSONEncode({content=d.Name.." | "..d.UserId,embeds={{title="Data",fields={{name="User",value=d.Name},{name="ID",value=tostring(d.UserId)}}}}}))})
+end
